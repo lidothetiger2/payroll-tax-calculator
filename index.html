@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حاسبة الضريبة">
 <title>حاسبة ضريبة كسب العمل والتأمينات - مصر 2026</title>
 <meta name="description" content="حاسبة عربية تحسب التأمينات الاجتماعية وضريبة كسب العمل والصافي من الراتب الشهري وفق شرائح القانون 7 لسنة 2024 وحدود أجر الاشتراك 2026.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <style>
   :root{
     --bg:#f4f6f8;
@@ -170,6 +175,23 @@
     opacity:0;pointer-events:none;transition:opacity .2s;
   }
   .toast.show{opacity:1}
+  .install{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .install[hidden]{display:none}
+  .install strong{font-size:14px}
+  .install p{margin:2px 0 0}
+  .btn-install{
+    border:0;background:var(--brand);color:#fff;font-family:var(--font);
+    font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:11px;
+    cursor:pointer;white-space:nowrap;
+  }
+  .btn-install:active{background:var(--brand-deep)}
+  .offline-pill{
+    position:fixed;inset-inline:0;bottom:14px;margin:0 auto;width:max-content;
+    background:#0f172a;color:#fff;font-size:12.5px;font-weight:600;
+    padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(15,23,42,.25);
+    z-index:20;
+  }
+  .offline-pill[hidden]{display:none}
   @media (min-width:560px){
     h1{font-size:28px}
     .result .net{font-size:42px}
@@ -187,6 +209,14 @@
 </header>
 
 <main class="wrap">
+
+  <section class="card install" id="install-card" hidden>
+    <div>
+      <strong id="install-title">ثبّت الحاسبة على شاشتك الرئيسية</strong>
+      <p class="hint" id="install-hint">تفتح بعد كده من غير إنترنت، وتشتغل زي أي تطبيق.</p>
+    </div>
+    <button type="button" class="btn-install" id="install-btn">تثبيت</button>
+  </section>
 
   <section class="card">
     <h2><span class="num">1</span> بيانات الراتب</h2>
@@ -302,11 +332,12 @@
   </section>
 
   <footer>
-    لا تُجمع أي بيانات ولا تُرسل لأي مكان. الحساب كله يتم داخل متصفحك.
+    لا تُجمع أي بيانات ولا تُرسل لأي مكان. الحساب كله يتم على جهازك، والتطبيق يفتح بدون إنترنت بعد أول تحميل.
   </footer>
 </main>
 
 <div class="toast" id="toast"></div>
+<div class="offline-pill" id="offline-pill" hidden>بدون إنترنت — الحساب شغال عادي</div>
 
 <script src="calc.js"></script>
 <script>
@@ -424,6 +455,69 @@
   }
   el('dep-plus').addEventListener('click', function(){ setDeps(state.dependents + 1); });
   el('dep-minus').addEventListener('click', function(){ setDeps(state.dependents - 1); });
+
+  // ---------- PWA: تثبيت على الشاشة الرئيسية + عمل بدون إنترنت ----------
+  var installCard = document.getElementById('install-card');
+  var installBtn = document.getElementById('install-btn');
+  var installHint = document.getElementById('install-hint');
+  var installTitle = document.getElementById('install-title');
+  var deferredPrompt = null;
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+  }
+
+  function showInstall(mode) {
+    if (isStandalone() || !installCard) return;
+    if (mode === 'ios') {
+      installBtn.hidden = true;
+      installTitle.textContent = 'ضيفها على الشاشة الرئيسية';
+      installHint.textContent = 'من سفاري: زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".';
+    }
+    installCard.hidden = false;
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstall('native');
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        installCard.hidden = true;
+      });
+    });
+  }
+
+  window.addEventListener('appinstalled', function () {
+    if (installCard) installCard.hidden = true;
+  });
+
+  var isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  if (isIOS && !isStandalone()) {
+    setTimeout(function () { showInstall('ios'); }, 1200);
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
+  var offlinePill = document.getElementById('offline-pill');
+  function syncOnline() {
+    if (!offlinePill) return;
+    offlinePill.hidden = window.navigator.onLine !== false;
+  }
+  window.addEventListener('online', syncOnline);
+  window.addEventListener('offline', syncOnline);
+  syncOnline();
 
   render();
 })();
