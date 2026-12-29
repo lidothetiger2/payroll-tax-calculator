@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="حاسبة الضريبة">
-<title>حاسبة ضريبة كسب العمل والتأمينات - مصر 2026</title>
-<meta name="description" content="حاسبة عربية تحسب التأمينات الاجتماعية وضريبة كسب العمل والصافي من الراتب الشهري وفق شرائح القانون 7 لسنة 2024 وحدود أجر الاشتراك 2026.">
+<title>حاسبة ضريبة كسب العمل والتأمينات - مصر 2026 / 2027</title>
+<meta name="description" content="حاسبة عربية تحسب التأمينات الاجتماعية وضريبة كسب العمل والصافي من الراتب الشهري وفق شرائح القانون 7 لسنة 2024 وحدود أجر الاشتراك لعامي 2026 و2027.">
 <link rel="stylesheet" href="fonts.css">
 <style>
   :root{
@@ -202,9 +202,9 @@
 
 <header class="top">
   <div class="wrap">
-    <span class="badge">مصر · سنة 2026</span>
+    <span class="badge">مصر · معدلات 2026 و2027</span>
     <h1>حاسبة ضريبة كسب العمل والتأمينات</h1>
-    <p class="sub">من الراتب الإجمالي إلى الصافي في خطوة واحدة، بشرائح القانون 7 لسنة 2024 وحدود أجر الاشتراك لعام 2026.</p>
+    <p class="sub">من الراتب الإجمالي إلى الصافي في خطوة واحدة، بشرائح القانون 7 لسنة 2024 (لم تتغير في 2027) وحدود أجر الاشتراك لعامي 2026 و2027.</p>
   </div>
 </header>
 
@@ -235,12 +235,21 @@
     <p class="hint" id="gross-hint">إجمالي ما قبل أي خصم، وليس الصافي.</p>
 
     <div class="row">
+      <label class="field">سنة الحساب</label>
+      <div class="seg" id="year" role="group" aria-label="سنة الحساب">
+        <button type="button" data-v="2026" aria-pressed="false">2026</button>
+        <button type="button" data-v="2027" aria-pressed="true">2027</button>
+      </div>
+      <p class="hint" id="year-hint"></p>
+    </div>
+
+    <div class="row">
       <label class="field">نوع العامل</label>
       <div class="seg" id="worker-type" role="group" aria-label="نوع العامل">
         <button type="button" data-v="private" aria-pressed="true">قطاع خاص</button>
         <button type="button" data-v="public" aria-pressed="false">قطاع حكومي / عام</button>
       </div>
-      <p class="hint">الفرق بينهما في حصة صاحب العمل فقط، وتحديدًا في تأمين المرض: 3.25% في القطاع الخاص، و‏3% في الجهات الحكومية. أما حصة العامل فهي 11% في الحالتين.</p>
+      <p class="hint">الفرق بينهما في حصة صاحب العمل فقط، وتحديدًا في تأمين المرض: 3.25% في القطاع الخاص، و‏3% في الجهات الحكومية. أما حصة العامل فهي <span id="emp-share">12%</span> في الحالتين.</p>
     </div>
 
     <div class="row">
@@ -311,7 +320,7 @@
   <section class="card">
     <h2><span class="num">4</span> إزاي الرقم بيتحسب</h2>
     <ol class="steps">
-      <li><b>التأمينات:</b> تُحسب على أجر الاشتراك، وهو الراتب الإجمالي مقيّدًا بحدين: لا يقل عن <span id="min-wage">2,700</span> جنيه ولا يزيد عن <span id="max-wage">16,700</span> جنيه شهريًا. حصة العامل <b>11%</b> من الأجر الشهري.</li>
+      <li><b>التأمينات:</b> تُحسب على أجر الاشتراك، وهو الراتب الإجمالي مقيّدًا بحدين: لا يقل عن <span id="min-wage">3,200</span> جنيه ولا يزيد عن <span id="max-wage">19,300</span> جنيه شهريًا. حصة العامل <b><span id="employee-rate">12%</span></b> من الأجر الشهري.</li>
       <li><b>الدخل السنوي:</b> (الراتب − التأمينات) × 12، ويُقرَّب لأقرب عشرة جنيهات أقل كما نص القانون.</li>
       <li><b>الإعفاء الشخصي:</b> يُخصم <b>20,000</b> جنيه سنويًا من الدخل قبل تطبيق الشرائح.</li>
       <li><b>الشرائح:</b> تُطبَّق على الوعاء المتبقي تصاعديًا، والشريحة الأولى (40,000 جنيه) معفاة. أي أن أول 60,000 جنيه سنويًا من الدخل بعد التأمينات بلا ضريبة.</li>
@@ -321,12 +330,14 @@
 
   <section class="card">
     <h2><span class="num">5</span> المصادر وتاريخ التحديث</h2>
-    <div class="updated">آخر تحديث للمعدلات: <b>1 يناير 2026</b> · آخر مراجعة للمصادر: 11 ديسمبر 2026</div>
+    <div class="updated">آخر تحديث للمعدلات: <b>1 يناير 2027</b> · آخر مراجعة للمصادر: 29 ديسمبر 2026</div>
+    <p class="hint" style="margin:8px 0 14px">معدلات 2027 (التأمينات) مؤكدة من إعلان رسمي في 22 ديسمبر 2026، أما شرائح ضريبة كسب العمل والإعفاء الشخصي فلم يصدر أي تعديل عليها لعام 2027، والحاسبة تستخدم شرائح القانون 7 لسنة 2024 كما هي.</p>
     <ul class="sources">
       <li>قانون الضريبة على الدخل 91 لسنة 2005، المادتان 8 و13/1 بصيغتهما المستبدلة بالقانون <b>7 لسنة 2024</b> (الجريدة الرسمية عدد 7 مكرر "أ" في 21 فبراير 2024)، النص: <a href="https://www.investinegypt.gov.eg/Documents/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%207%20%D9%84%D8%B3%D9%86%D8%A9%202024.pdf" target="_blank" rel="noopener">نص القانون (PDF)</a></li>
-      <li>مصلحة الضرائب المصرية: قوانين الضريبة على الدخل، ومنها <a href="https://eta.gov.eg/ar/content/qwanyn-aldrybt-ly-aldkhl" target="_blank" rel="noopener">صفحة القوانين</a> وقانون <a href="https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf" target="_blank" rel="noopener">151 لسنة 2026</a> (لم يغيّر الشرائح ولا الإعفاء).</li>
-      <li>قانون التأمينات الاجتماعية والمعاشات <b>148 لسنة 2019</b> ولائحته التنفيذية (قرار رئيس الوزراء 2437 لسنة 2021)، النص: <a href="https://www.nosi.gov.eg/ar/Lists/NOSILibrary/2-12-2019%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.pdf" target="_blank" rel="noopener">نص القانون (PDF)</a></li>
-      <li>الهيئة القومية للتأمين الاجتماعي: <a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" target="_blank" rel="noopener">رفع الحدين الأدنى والأقصى لأجر الاشتراك اعتبارًا من 1 يناير 2026</a>: 2,700 و16,700 جنيه.</li>
+      <li>مصلحة الضرائب المصرية: <a href="https://eta.gov.eg/ar/content/qwanyn-aldrybt-ly-aldkhl" target="_blank" rel="noopener">صفحة قوانين الضريبة على الدخل</a>، وأحدث قانون فيها لتعديل قانون الضريبة على الدخل هو <a href="https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf" target="_blank" rel="noopener">151 لسنة 2026</a> (الجرية الرسمية 30 مكرر "أ" في 28 يوليو 2026) ولم يمسّ المادتين 8 و13/1. ولا يوجد حتى 29 ديسمبر 2026 إعلان رسمي بتعديل شرائح كسب العمل لعام 2027.</li>
+      <li>قانون التأمينات الاجتماعية والمعاشات <b>148 لسنة 2019</b> ولائحته التنفيذية (قرار رئيس الوزراء 2437 لسنة 2021): <a href="https://www.labour.gov.eg/media/fy4heqld/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9-%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%A7%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA-%D8%B1%D9%82%D9%85-148-%D9%84%D8%B3%D9%86%D9%87-2019.pdf" target="_blank" rel="noopener">اللائحة التنفيذية (PDF)</a></li>
+      <li>الهيئة القومية للتأمين الاجتماعي، ٢٢ ديسمبر ٢٠٢٦: <a href="https://sis.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%AF%D9%86%D9%89-%D9%88%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89-%D9%84%D8%A3%D8%AC%D8%B1-%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D9%8A-%D8%A8%D8%AF%D8%A1-%D8%A7-%D9%85%D9%86-%D8%A3%D9%88%D9%84-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1-2027/" target="_blank" rel="noopener">رفع الحدين الأدنى والأقصى لأجر الاشتراك بدءًا من 1 يناير 2027</a>: الحد الأدنى 3,200 جنيه (كان 2,700)، والأقصى 19,300 جنيه (كان 16,700)، وإجمالي اشتراك الشيخوخة يرتفع 1% إلى 22% (12.5% على صاحب العمل و9.5% على المؤمن عليه، وكان 12% و9%).</li>
+      <li>الهيئة القومية للتأمين الاجتماعي، 30 نوفمبر 2025 (معدلات 2026 للمقارنة): الحد الأدنى 2,700 والأقصى 16,700 جنيه، وحصة العامل 11%.</li>
     </ul>
     <p class="hint">الحاسبة أداة تقديرية للراتب المنتظم في القطاعين الخاص والحكومي. لا تشمل: المكافآت غير الدورية، بدلات لها معالجة خاصة، العاملين بالأجر اليومي، أصحاب الأعمال (اشتراك 21% على دخل مختار)، أو التأمين الصحي الشامل. الحساب الرسمي يبقى بيد قسم الحسابات ومصلحة الضرائب.</p>
   </section>
@@ -344,7 +355,7 @@
 (function(){
   var fmt0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
   var fmt2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  var state = { gross: 12000, workerType: 'private', insured: true, dependents: 0 };
+  var state = { gross: 12000, year: 2027, workerType: 'private', insured: true, dependents: 0 };
 
   var el = function(id){ return document.getElementById(id); };
   var grossInput = el('gross');
@@ -374,11 +385,12 @@
     el('employer').textContent = r.insured ? money(r.employerContribution, true) : '—';
     el('employer-cost').textContent = r.insured ? money(r.employerCost, true) : '—';
 
+    var ins = r.insurance;
     var capHint = '';
-    if (r.insured && r.gross > PayrollTax.RATES.insurance.maxInsurableWage) {
-      capHint = 'الراتب أعلى من الحد الأقصى لأجر الاشتراك (' + fmt0.format(PayrollTax.RATES.insurance.maxInsurableWage) + ' جنيه)، فالتأمينات تُحسب على الحد الأقصى فقط.';
-    } else if (r.insured && r.gross < PayrollTax.RATES.insurance.minInsurableWage) {
-      capHint = 'الراتب أقل من الحد الأدنى لأجر الاشتراك (' + fmt0.format(PayrollTax.RATES.insurance.minInsurableWage) + ' جنيه)، فالتأمينات تُحسب على الحد الأدنى.';
+    if (r.insured && r.gross > ins.maxInsurableWage) {
+      capHint = 'الراتب أعلى من الحد الأقصى لأجر الاشتراك (' + fmt0.format(ins.maxInsurableWage) + ' جنيه)، فالتأمينات تُحسب على الحد الأقصى فقط.';
+    } else if (r.insured && r.gross < ins.minInsurableWage) {
+      capHint = 'الراتب أقل من الحد الأدنى لأجر الاشتراك (' + fmt0.format(ins.minInsurableWage) + ' جنيه)، فالتأمينات تُحسب على الحد الأدنى.';
     }
     el('ins-cap-hint').textContent = capHint;
 
@@ -409,8 +421,15 @@
       note.style.display = 'none';
     }
 
-    el('min-wage').textContent = fmt0.format(PayrollTax.RATES.insurance.minInsurableWage);
-    el('max-wage').textContent = fmt0.format(PayrollTax.RATES.insurance.maxInsurableWage);
+    el('min-wage').textContent = fmt0.format(ins.minInsurableWage);
+    el('max-wage').textContent = fmt0.format(ins.maxInsurableWage);
+    var empPct = (ins.employeeRate * 100).toFixed(ins.employeeRate * 100 % 1 ? 1 : 0) + '%';
+    el('employee-rate').textContent = empPct;
+    el('emp-share').textContent = empPct;
+    el('year-hint').textContent = 'معدلات ' + r.year +
+      (r.year === 2027 ? ' تسري من 1 يناير 2027' : '') +
+      ': أجر الاشتراك من ' + fmt0.format(ins.minInsurableWage) + ' إلى ' + fmt0.format(ins.maxInsurableWage) +
+      ' جنيه، وحصة العامل ' + empPct + '. الشرائح الضريبية واحدة في السنتين.';
   }
 
   function syncSeg(containerId, attr, value){
@@ -430,6 +449,14 @@
     if (!btn) return;
     grossInput.value = btn.getAttribute('data-v');
     state.gross = parseFloat(btn.getAttribute('data-v'));
+    render();
+  });
+
+  el('year').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    state.year = Number(btn.getAttribute('data-v'));
+    syncSeg('year', 'v', btn.getAttribute('data-v'));
     render();
   });
 
